@@ -77,7 +77,10 @@ const places=[
 {name:"Смольный собор",year:"1748–1764",type:"temple",lat:59.9488,lon:30.3960,desc:"Барочный ансамбль, задуманный Растрелли при Елизавете Петровне."}
 ];
 const map=L.map('map',{scrollWheelZoom:false}).setView([59.9386,30.3231],12);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: ''
+}).addTo(map);
 const layer=L.layerGroup().addTo(map);let current='all';
 function renderMarkers(){layer.clearLayers();places.filter(p=>current==='all'||p.type===current).forEach(p=>{const marker=L.marker([p.lat,p.lon]).addTo(layer);marker.bindPopup(`<div class="popup-year">${p.year}</div><div class="popup-title">${p.name}</div><div class="popup-text">${p.desc}</div>`);});}
 renderMarkers();document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;renderMarkers();}));
